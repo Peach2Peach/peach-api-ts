@@ -32,6 +32,10 @@ export const getMobilePendingActions =
         fundEscrowContractPendingActions: MobilePendingActionContract[];
         refundEscrowContractPendingActions: MobilePendingActionContract[];
         submitBuyOfferProofPendingActions: MobilePendingActionSubmitBuyOfferProof[];
+        /** escrow v4: the buyer claims after winning the dispute */
+        claimEscrowPendingActions?: MobilePendingActionContract[];
+        /** escrow v4: the seller sends the escrow data from the phone */
+        sellerSubmitEscrowV4InfoPendingActions?: MobilePendingActionContract[];
       },
       APIError<"UNAUTHORIZED">
     >(response);

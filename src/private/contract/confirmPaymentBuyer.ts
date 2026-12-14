@@ -15,7 +15,18 @@ type Props = RequestProps &
 
 export const confirmPaymentBuyer =
   ({ url }: PeachAPIOptions, helpers: PeachAPIHelpers) =>
-  async ({ contractId,releaseAddress,releaseAddressMessageSignature, peachUserSignature, buyerOnlyEscrowReleaseTx, signal }: Props) => {
+  async ({
+    contractId,
+    releaseAddress,
+    releaseAddressMessageSignature,
+    peachUserSignature,
+    buyerOnlyEscrowReleaseTx,
+    escrowV4ReleaseTx,
+    musigPublicNonce,
+    musigPartialSignature,
+    releaseAddressContractSignature,
+    signal,
+  }: Props) => {
     const response = await helpers.fetchWithAuth(
       `${url}/v1/contract/${contractId}/payment/confirm`,
       {
@@ -26,6 +37,10 @@ export const confirmPaymentBuyer =
           releaseAddressMessageSignature,
           peachUserSignature,
           buyerOnlyEscrowReleaseTx,
+          escrowV4ReleaseTx,
+          musigPublicNonce,
+          musigPartialSignature,
+          releaseAddressContractSignature,
         }),
         signal,
       },

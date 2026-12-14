@@ -46,8 +46,10 @@ export type Contract = {
   /** 3 = single-sig taproot escrow only the buyer can spend, 2 = same but only
    * the seller, 0/1/undefined = legacy P2WSH escrow */
   escrowVersion?: number;
-  /** escrowVersion 3, for the buyer, once the escrow is funded */
+  /** escrowVersion 3 and 4, for the buyer, once the escrow is funded */
   buyerOnlyEscrowRelease?: { peachFeeAddress?: string; peachFeeSats: number };
+  /** escrowVersion 4: MuSig2(buyer, seller) + hashlocked dispute leaves */
+  escrowV4?: EscrowV4ContractInfo;
   releaseAddress: string;
   /** seller only: signed by the release address key */
   releaseAddressMessageSignature?: string;
@@ -59,12 +61,16 @@ export type Contract = {
   /** seller only: when true, the seller must validate the encrypted trade
    * details before releasing the escrow (skipped for instant trades) */
   validateEncryptedTradeDetails?: boolean;
-  /** armored PGP message of the trade details, encrypted to the seller */
+  /** armored PGP message of the trade details: encrypted to the seller, and
+   * on a Contract from a Buy Offer to both traders */
   encryptedTradeDetails?: string;
   /** armored detached PGP signature by the buyer over the trade details plaintext */
   encryptedTradeDetailsBuyerSignature?: string;
   /** armored detached PGP signature by the seller over the same plaintext */
   encryptedTradeDetailsSellerSignature?: string;
+  /** Contracts from a Buy Offer: the buyer's signed instant trade
+   * declaration, null if the Buy Offer was never declared */
+  buyOfferInstantTradeSignature?: string | null;
   releaseTransaction?: string;
   releaseTxId?: string;
 
@@ -127,4 +133,43 @@ export type ContractSummary = {
   refunded?: boolean;
   tradeStatusNew?: TradeStatus;
   premium: number;
+};
+
+export type EscrowV4Release = {
+  /** the unsigned release written by the buyer, hex */
+  releaseTx: string;
+  buyerPublicNonce: string;
+  /** the buyer's Peach ID signature binding the release address to this
+   * contract, see getEscrowV4BuyerReleaseMessage */
+  releaseAddressContractSignature: string;
+  sellerPublicNonce: string;
+  /** sealed on the seller's phone, see nonceSeal */
+  sellerSecretNonceSealed: string;
+};
+
+export type EscrowV4ContractInfo = {
+  buyerPublicKey: string;
+  /** hash160 of the buyer's secret, locks the seller leaf */
+  buyerSecretHash: string;
+  /** the Peach fee address of the release, pinned at contract creation */
+  peachFeeAddress?: string;
+  /** false until the seller's phone sent the seller's part of the escrow */
+  sellerDataSubmitted: boolean;
+  /** the seller's MuSig2 key */
+  sellerPublicKey?: string;
+  /** the seller's key for the seller leaf (refund) */
+  sellerLeafPublicKey?: string;
+  /** hash160 of the seller's secret, locks the buyer leaf */
+  sellerSecretHash?: string;
+  sellerPublicNonce?: string;
+  /** where a refund pays to */
+  returnAddress?: string;
+  /** sat/vB, the release is pinned to it */
+  releaseFeeRate?: number;
+  /** the seller's Peach ID signature over getEscrowV4SellerDataMessage */
+  sellerDataSignature?: string;
+  buyerHasSigned: boolean;
+  /** seller (mobile session) only, once the buyer signed and until the
+   * payment is confirmed */
+  release?: EscrowV4Release;
 };

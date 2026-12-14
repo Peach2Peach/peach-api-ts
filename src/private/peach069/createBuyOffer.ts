@@ -1,3 +1,4 @@
+import { BUY_OFFER_VERSION } from "../../constants";
 import { PostOfferErrorResponseBody } from "../../@types/api/offerAPI";
 import {
   ExperienceLevel,
@@ -62,7 +63,7 @@ export const createBuyOffer =
         instantTradeCriteria,
         multi,
         experienceLevelCriteria,
-        version: 2,
+        version: BUY_OFFER_VERSION,
       }),
     });
     return parseResponse<{ ids: number[] }, PostOfferErrorResponseBody>(

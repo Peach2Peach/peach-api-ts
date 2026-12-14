@@ -6,6 +6,8 @@ export type PostMobilePendingActionRefundContractEscrowRequestParams = { id: str
 export type PostMobilePendingActionRefundContractEscrowRequestQuery = {};
 export type PostMobilePendingActionRefundContractEscrowRequestBody = {
   signatures: string[];
+  /** escrow v4: the unsigned seller leaf refund the signatures are for */
+  refundTx?: string;
 };
 
 type Props = RequestProps &
@@ -15,7 +17,7 @@ type Props = RequestProps &
 
 export const postMobilePendingActionRefundContractEscrow =
   ({ url }: PeachAPIOptions, helpers: PeachAPIHelpers) =>
-  async ({ id, signatures }: Props) => {
+  async ({ id, signatures, refundTx }: Props) => {
     const endpointUrl = `${url}/v069/selfUser/pendingAction/refundEscrowContract/${id}`;
 
     const response = await helpers.fetchWithAuth(endpointUrl, {
@@ -23,6 +25,7 @@ export const postMobilePendingActionRefundContractEscrow =
       method: "POST",
       body: JSON.stringify({
         signatures,
+        refundTx,
       }),
     });
 

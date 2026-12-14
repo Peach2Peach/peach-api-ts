@@ -15,9 +15,12 @@ export type PerformBuyOfferTradeRequestRequestBody = {
   symmetricKeyEncrypted: string;
   symmetricKeySignature: string;
   maxMiningFeeRate?: number;
-  /** mandatory since the single-sig escrow release - must be 2 */
+  /** must be 4 (BUY_OFFER_ESCROW_VERSION) */
   escrowVersion: number;
-  returnAddress: string;
+  /** the trade details, encrypted to both traders */
+  encryptedTradeDetails: string;
+  /** detached PGP signature by the seller over their plaintext */
+  encryptedTradeDetailsSellerSignature: string;
 };
 
 type Props = RequestProps &
@@ -38,7 +41,8 @@ export const performBuyOfferTradeRequest =
     symmetricKeySignature,
     maxMiningFeeRate,
     escrowVersion,
-    returnAddress,
+    encryptedTradeDetails,
+    encryptedTradeDetailsSellerSignature,
   }: Props) => {
     const finalUrl = `${url}/v069/buyOffer/${buyOfferId}/tradeRequestPerformed`;
 
@@ -55,7 +59,8 @@ export const performBuyOfferTradeRequest =
         symmetricKeySignature,
         maxMiningFeeRate,
         escrowVersion,
-        returnAddress,
+        encryptedTradeDetails,
+        encryptedTradeDetailsSellerSignature,
       }),
     });
 

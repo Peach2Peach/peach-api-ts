@@ -32,6 +32,8 @@ export type TradeStatus =
   | "refundOrReviveRequired"
   | "refundTxSignatureRequired"
   | "releaseEscrow"
+  // escrow v4: the buyer won the dispute and has to claim the coins
+  | "claimEscrowRequired"
   | "searchingForPeer"
   | "tradeCanceled"
   | "tradeCompleted"
@@ -225,6 +227,8 @@ export type BuyOffer69 = {
   /** owner only: null until submitted. Absent on other users' offers */
   publicKey?: string | null;
   publicKeyOwnershipProof?: unknown;
+  /** owner only: the signed instant trade declaration, null until submitted */
+  instantTradeSignature?: string | null;
 };
 
 export type Offer69TradeRequestChatMessage = {
@@ -249,6 +253,10 @@ export type BuyOffer69TradeRequest = {
   currency: string;
   price: number;
   creationDate: Date;
+  /** the trade details, encrypted to both traders. Absent on instant trades */
+  encryptedTradeDetails?: string | null;
+  /** detached PGP signature by the seller over their plaintext */
+  encryptedTradeDetailsSellerSignature?: string | null;
 };
 
 export type SellOffer69TradeRequest = {
@@ -269,4 +277,24 @@ export type SellOffer69TradeRequest = {
   encryptedTradeDetails?: string;
   /** armored detached PGP signature by the buyer over the plaintext */
   encryptedTradeDetailsBuyerSignature?: string;
+};
+
+/** the seller's part of an escrow v4, sent from the phone once the contract
+ * exists (POST /v1/contract/:id/escrowV4/seller) */
+export type EscrowV4SellerData = {
+  /** the seller's MuSig2 key */
+  sellerPublicKey: string;
+  /** the seller's key for the seller leaf (refund) */
+  sellerLeafPublicKey: string;
+  escrowSecretEncrypted: string;
+  escrowSecretSignature: string;
+  /** 66 bytes hex */
+  musigPublicNonce: string;
+  /** the 97 byte secret nonce, sealed with a key only the phone has */
+  musigSecretNonceSealed: string;
+  returnAddress: string;
+  /** sat/vB, an integer: the release is pinned to it */
+  releaseFeeRate: number;
+  /** Peach ID signature over getEscrowV4SellerDataMessage */
+  sellerDataSignature: string;
 };

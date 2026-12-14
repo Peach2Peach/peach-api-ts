@@ -6,8 +6,10 @@ import { getOk } from "../../utils/result";
 export type SubmitBuyOfferPublicKeyRequestParams = { buyOfferId: string };
 export type SubmitBuyOfferPublicKeyRequestBody = {
   publicKey: string;
-  userSignature: string;
-  publicKeySignature: string;
+  /** escrow v4: 20 byte secret (hex), PGP encrypted to Peach */
+  escrowSecretEncrypted: string;
+  /** escrow v4: detached PGP signature of the secret by the buyer */
+  escrowSecretSignature: string;
 };
 
 type Props = RequestProps &
@@ -16,13 +18,22 @@ type Props = RequestProps &
 
 export const submitBuyOfferPublicKey =
   ({ url }: PeachAPIOptions, helpers: PeachAPIHelpers) =>
-  async ({ buyOfferId, publicKey, userSignature, publicKeySignature }: Props) => {
+  async ({
+    buyOfferId,
+    publicKey,
+    escrowSecretEncrypted,
+    escrowSecretSignature,
+  }: Props) => {
     const response = await helpers.fetchWithAuth(
       `${url}/v069/buyOffer/${String(buyOfferId)}/publicKey`,
       {
         headers: helpers.getPrivateHeaders(url),
         method: "POST",
-        body: JSON.stringify({ publicKey, userSignature, publicKeySignature }),
+        body: JSON.stringify({
+          publicKey,
+          escrowSecretEncrypted,
+          escrowSecretSignature,
+        }),
       },
     );
 

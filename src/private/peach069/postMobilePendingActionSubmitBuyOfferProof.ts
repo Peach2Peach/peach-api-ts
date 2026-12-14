@@ -7,8 +7,8 @@ export type PostMobilePendingActionSubmitBuyOfferProofRequestParams = {
 };
 export type PostMobilePendingActionSubmitBuyOfferProofRequestBody = {
   publicKey: string;
-  userSignature: string;
-  publicKeySignature: string;
+  escrowSecretEncrypted: string;
+  escrowSecretSignature: string;
 };
 
 type Props = RequestProps &
@@ -17,13 +17,13 @@ type Props = RequestProps &
 
 export const postMobilePendingActionSubmitBuyOfferProof =
   ({ url }: PeachAPIOptions, helpers: PeachAPIHelpers) =>
-  async ({ id, publicKey, userSignature, publicKeySignature }: Props) => {
+  async ({ id, ...body }: Props) => {
     const endpointUrl = `${url}/v069/selfUser/pendingAction/submitBuyOfferProof/${id}`;
 
     const response = await helpers.fetchWithAuth(endpointUrl, {
       headers: helpers.getPrivateHeaders(url),
       method: "POST",
-      body: JSON.stringify({ publicKey, userSignature, publicKeySignature }),
+      body: JSON.stringify(body),
     });
 
     return parseResponse<{ success: boolean }, APIError<string>>(response);

@@ -25,6 +25,10 @@ import { getMobilePendingActionPaymentConfirmed } from "./getMobilePendingAction
 import { getMobilePendingActionPaymentMade } from "./getMobilePendingActionPaymentMade";
 import { getMobilePendingActionRefund } from "./getMobilePendingActionRefund";
 import { getMobilePendingActionRefundContractEscrow } from "./getMobilePendingActionRefundContractEscrow";
+import { getMobilePendingActionClaimEscrow } from "./getMobilePendingActionClaimEscrow";
+import { postMobilePendingActionClaimEscrow } from "./postMobilePendingActionClaimEscrow";
+import { getMobilePendingActionSellerSubmitEscrowV4Info } from "./getMobilePendingActionSellerSubmitEscrowV4Info";
+import { postMobilePendingActionSellerSubmitEscrowV4Info } from "./postMobilePendingActionSellerSubmitEscrowV4Info";
 import { getMobilePendingActions } from "./getMobilePendingActions";
 import { getSelfUser69 } from "./getSelfUser69";
 import { getSellOfferById } from "./getSellOfferById";
@@ -50,6 +54,7 @@ import { postMobilePendingActionRefundContractEscrow } from "./postMobilePending
 import { rejectBuyOfferTradeRequestReceivedByIds } from "./rejectBuyOfferTradeRequestReceivedByIds";
 import { rejectSellOfferTradeRequestReceivedByIds } from "./rejectSellOfferTradeRequestByIds";
 import { submitSellOfferInstantTradeSignature } from "./submitSellOfferInstantTradeSignature";
+import { submitBuyOfferInstantTradeSignature } from "./submitBuyOfferInstantTradeSignature";
 import { submitSellOfferOldOfferIdSignature } from "./submitSellOfferOldOfferIdSignature";
 import { removePerformedBuyOfferTradeRequest } from "./removePerformedBuyOfferTradeRequest";
 import { removePerformedSellOfferTradeRequest } from "./removePerformedSellOfferTradeRequest";
@@ -119,6 +124,10 @@ export const peach069API = (
     acceptSellOfferTradeRequestReceivedByIds(options, helpers),
   performSellOfferTradeRequest: performSellOfferTradeRequest(options, helpers),
   submitSellOfferInstantTradeSignature: submitSellOfferInstantTradeSignature(
+    options,
+    helpers,
+  ),
+  submitBuyOfferInstantTradeSignature: submitBuyOfferInstantTradeSignature(
     options,
     helpers,
   ),
@@ -253,6 +262,18 @@ export const peach069API = (
     options,
     helpers,
   ),
+  getMobilePendingActionClaimEscrow: getMobilePendingActionClaimEscrow(
+    options,
+    helpers,
+  ),
+  postMobilePendingActionClaimEscrow: postMobilePendingActionClaimEscrow(
+    options,
+    helpers,
+  ),
+  getMobilePendingActionSellerSubmitEscrowV4Info:
+    getMobilePendingActionSellerSubmitEscrowV4Info(options, helpers),
+  postMobilePendingActionSellerSubmitEscrowV4Info:
+    postMobilePendingActionSellerSubmitEscrowV4Info(options, helpers),
   getMobilePendingActionSubmitBuyOfferProof:
     getMobilePendingActionSubmitBuyOfferProof(options, helpers),
   postMobilePendingActionSubmitBuyOfferProof:
