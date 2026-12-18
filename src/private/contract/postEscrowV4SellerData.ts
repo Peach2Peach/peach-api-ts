@@ -24,13 +24,14 @@ export const postEscrowV4SellerData =
           returnAddress: data.returnAddress,
           releaseFeeRate: data.releaseFeeRate,
           sellerDataSignature: data.sellerDataSignature,
+          moveTx: data.moveTx,
         }),
         signal,
       },
     );
 
     return parseResponse<
-      { escrow: string },
+      { escrow: string; moveTxId?: string },
       APIError<"FORBIDDEN" | "NOT_FOUND" | "UNAUTHORIZED" | "FORM_INVALID">
     >(response);
   };

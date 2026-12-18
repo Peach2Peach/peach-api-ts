@@ -28,6 +28,7 @@ export const postSellOffer =
     instantTradeCriteria,
     experienceLevelCriteria,
     escrowVersion,
+    version,
     signal,
   }: Props) => {
     const response = await helpers.fetchWithAuth(`${url}/v1/offer`, {
@@ -46,6 +47,7 @@ export const postSellOffer =
         instantTradeCriteria,
         experienceLevelCriteria,
         escrowVersion,
+        version,
       }),
       signal,
     });

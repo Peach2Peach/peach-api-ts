@@ -23,13 +23,14 @@ export const postMobilePendingActionSellerSubmitEscrowV4Info =
           returnAddress: data.returnAddress,
           releaseFeeRate: data.releaseFeeRate,
           sellerDataSignature: data.sellerDataSignature,
+          moveTx: data.moveTx,
         }),
         signal,
       },
     );
 
     return parseResponse<
-      { success: boolean; escrow: string },
+      { success: boolean; escrow: string; moveTxId?: string },
       APIError<"UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "FORM_INVALID">
     >(response);
   };

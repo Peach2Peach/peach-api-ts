@@ -132,8 +132,19 @@ export type SellOffer = Offer & {
   fundingAmountDifferent: boolean;
   publicKey: string;
   /** 2 = single-sig taproot escrow owned by the seller alone.
+   * 5 = the same escrow for a non-VIP Sell Offer: moved to an escrow v4
+   * when a trade starts, refund only.
    * 0/1/undefined = legacy 2-of-2 P2WSH escrow shared with Peach. */
   escrowVersion?: number;
+  /** escrowVersion 5: sat/vB of the move, fixed at creation */
+  moveFeeRate?: number;
+  /** escrowVersion 5: the whole network fee of the move, funded on top of
+   * the amount */
+  moveFee?: number;
+  /** the exact sats to fund: amount + moveFee (amount for the others) */
+  fundingAmount?: number;
+  /** escrowVersion 5: the move to the contract's escrow v4, once sent */
+  moveTxId?: string;
 
   oldOfferId?: string;
   newOfferId?: string;
@@ -295,6 +306,22 @@ export type EscrowV4SellerData = {
   returnAddress: string;
   /** sat/vB, an integer: the release is pinned to it */
   releaseFeeRate: number;
-  /** Peach ID signature over getEscrowV4SellerDataMessage */
+  /** Peach ID signature over getEscrowV4SellerDataMessage, or over
+   * getEscrowV4SellerDataFromSellOfferMessage for a trade on a non-VIP Sell
+   * Offer */
   sellerDataSignature: string;
+  /** trade on a non-VIP Sell Offer only: the signed move of the Sell Offer's
+   * escrow to this escrow v4, raw transaction hex */
+  moveTx?: string;
+};
+
+/** the buyer's half of the escrow v4 of a trade on a non-VIP Sell Offer
+ * (escrowVersion 5), sent with the trade request or the instant trade */
+export type SellOfferTradeEscrowV4BuyerData = {
+  /** 4 */
+  escrowVersion: number;
+  /** the buyer's key, see getSellOfferTradeBuyerWallet */
+  publicKey: string;
+  escrowSecretEncrypted: string;
+  escrowSecretSignature: string;
 };

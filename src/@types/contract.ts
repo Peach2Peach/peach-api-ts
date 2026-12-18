@@ -172,4 +172,20 @@ export type EscrowV4ContractInfo = {
   /** seller (mobile session) only, once the buyer signed and until the
    * payment is confirmed */
   release?: EscrowV4Release;
+  /** a trade on a non-VIP Sell Offer: the Sell Offer the buyer saw. Both
+   * traders' keys are derived from it, and the seller moves its escrow here */
+  originSellOfferId?: number;
+  /** the seller's move to this escrow, once sent */
+  moveTxId?: string;
+  /** seller only, before the move: what the move spends */
+  preTradeEscrow?: EscrowV4PreTradeEscrow;
+};
+
+/** the funding of a non-VIP Sell Offer's escrow, which the move spends */
+export type EscrowV4PreTradeEscrow = {
+  txId: string;
+  vout: number;
+  /** amount + moveFee */
+  value: number;
+  moveFee: number;
 };
