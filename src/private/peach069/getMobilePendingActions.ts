@@ -1,5 +1,5 @@
 import { APIError } from "../../@types/global";
-import { MobilePendingActionContract, MobilePendingActionFundEscrow, MobilePendingActionFundMultipleEscrow, MobilePendingActionRefund } from "../../@types/mobilePendingAction";
+import { MobilePendingActionContract, MobilePendingActionFundEscrow, MobilePendingActionFundMultipleEscrow, MobilePendingActionRefund, MobilePendingActionSubmitBuyOfferProof } from "../../@types/mobilePendingAction";
 import { parseResponse } from "../../helpers/parseResponse";
 import { PeachAPIHelpers, PeachAPIOptions, RequestProps } from "../../types";
 
@@ -31,6 +31,11 @@ export const getMobilePendingActions =
         fundMultipleEscrowPendingActions: MobilePendingActionFundMultipleEscrow[];
         fundEscrowContractPendingActions: MobilePendingActionContract[];
         refundEscrowContractPendingActions: MobilePendingActionContract[];
+        submitBuyOfferProofPendingActions: MobilePendingActionSubmitBuyOfferProof[];
+        /** escrow v4: the buyer claims after winning the dispute */
+        claimEscrowPendingActions?: MobilePendingActionContract[];
+        /** escrow v4: the seller sends the escrow data from the phone */
+        sellerSubmitEscrowV4InfoPendingActions?: MobilePendingActionContract[];
       },
       APIError<"UNAUTHORIZED">
     >(response);

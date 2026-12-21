@@ -4,6 +4,9 @@ import { acceptSellOfferTradeRequestReceivedByIds } from "./acceptSellOfferTrade
 import { canPerformInstantTradeWithBuyOfferById } from "./canPerformInstantTradeWithBuyOfferById";
 import { canPerformInstantTradeWithSellOfferById } from "./canPerformInstantTradeWithSellOfferById";
 import { createBuyOffer } from "./createBuyOffer";
+import { getMobilePendingActionSubmitBuyOfferProof } from "./getMobilePendingActionSubmitBuyOfferProof";
+import { postMobilePendingActionSubmitBuyOfferProof } from "./postMobilePendingActionSubmitBuyOfferProof";
+import { submitBuyOfferPublicKey } from "./submitBuyOfferPublicKey";
 import { deleteBuyOfferById } from "./deleteBuyOfferById";
 import { getBlockedUsers } from "./getBlockedUsers";
 import { getBuyOfferById } from "./getBuyOfferById";
@@ -22,6 +25,10 @@ import { getMobilePendingActionPaymentConfirmed } from "./getMobilePendingAction
 import { getMobilePendingActionPaymentMade } from "./getMobilePendingActionPaymentMade";
 import { getMobilePendingActionRefund } from "./getMobilePendingActionRefund";
 import { getMobilePendingActionRefundContractEscrow } from "./getMobilePendingActionRefundContractEscrow";
+import { getMobilePendingActionClaimEscrow } from "./getMobilePendingActionClaimEscrow";
+import { postMobilePendingActionClaimEscrow } from "./postMobilePendingActionClaimEscrow";
+import { getMobilePendingActionSellerSubmitEscrowV4Info } from "./getMobilePendingActionSellerSubmitEscrowV4Info";
+import { postMobilePendingActionSellerSubmitEscrowV4Info } from "./postMobilePendingActionSellerSubmitEscrowV4Info";
 import { getMobilePendingActions } from "./getMobilePendingActions";
 import { getSelfUser69 } from "./getSelfUser69";
 import { getSellOfferById } from "./getSellOfferById";
@@ -46,6 +53,9 @@ import { postMobilePendingActionRefund } from "./postMobilePendingActionRefund";
 import { postMobilePendingActionRefundContractEscrow } from "./postMobilePendingActionRefundContractEscrow";
 import { rejectBuyOfferTradeRequestReceivedByIds } from "./rejectBuyOfferTradeRequestReceivedByIds";
 import { rejectSellOfferTradeRequestReceivedByIds } from "./rejectSellOfferTradeRequestByIds";
+import { submitSellOfferInstantTradeSignature } from "./submitSellOfferInstantTradeSignature";
+import { submitBuyOfferInstantTradeSignature } from "./submitBuyOfferInstantTradeSignature";
+import { submitSellOfferOldOfferIdSignature } from "./submitSellOfferOldOfferIdSignature";
 import { removePerformedBuyOfferTradeRequest } from "./removePerformedBuyOfferTradeRequest";
 import { removePerformedSellOfferTradeRequest } from "./removePerformedSellOfferTradeRequest";
 import { sendChatMessagesOfPerformedBuyOfferTradeRequest } from "./sendChatMessagesOfPerformedBuyOfferTradeRequest";
@@ -64,6 +74,7 @@ export const peach069API = (
   helpers: PeachAPIHelpers,
 ) => ({
   createBuyOffer: createBuyOffer(options, helpers),
+  submitBuyOfferPublicKey: submitBuyOfferPublicKey(options, helpers),
   getBuyOffers: getBuyOffers(options, helpers),
   getBuyOfferById: getBuyOfferById(options, helpers),
   patchBuyOfferPremiumById: patchBuyOfferPremiumById(options, helpers),
@@ -112,6 +123,18 @@ export const peach069API = (
   acceptSellOfferTradeRequestReceivedByIds:
     acceptSellOfferTradeRequestReceivedByIds(options, helpers),
   performSellOfferTradeRequest: performSellOfferTradeRequest(options, helpers),
+  submitSellOfferInstantTradeSignature: submitSellOfferInstantTradeSignature(
+    options,
+    helpers,
+  ),
+  submitBuyOfferInstantTradeSignature: submitBuyOfferInstantTradeSignature(
+    options,
+    helpers,
+  ),
+  submitSellOfferOldOfferIdSignature: submitSellOfferOldOfferIdSignature(
+    options,
+    helpers,
+  ),
   getChatMessagesOfPerformedBuyOfferTradeRequest:
     getChatMessagesOfPerformedBuyOfferTradeRequest(options, helpers),
   sendChatMessagesOfPerformedBuyOfferTradeRequest:
@@ -239,4 +262,20 @@ export const peach069API = (
     options,
     helpers,
   ),
+  getMobilePendingActionClaimEscrow: getMobilePendingActionClaimEscrow(
+    options,
+    helpers,
+  ),
+  postMobilePendingActionClaimEscrow: postMobilePendingActionClaimEscrow(
+    options,
+    helpers,
+  ),
+  getMobilePendingActionSellerSubmitEscrowV4Info:
+    getMobilePendingActionSellerSubmitEscrowV4Info(options, helpers),
+  postMobilePendingActionSellerSubmitEscrowV4Info:
+    postMobilePendingActionSellerSubmitEscrowV4Info(options, helpers),
+  getMobilePendingActionSubmitBuyOfferProof:
+    getMobilePendingActionSubmitBuyOfferProof(options, helpers),
+  postMobilePendingActionSubmitBuyOfferProof:
+    postMobilePendingActionSubmitBuyOfferProof(options, helpers),
 });

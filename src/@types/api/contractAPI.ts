@@ -56,11 +56,28 @@ export type ConfirmCancelationRequestErrorResponseBody = APIError<
 
 export type ConfirmPaymentRequestParams = { contractId: string };
 export type ConfirmPaymentRequestQuery = {};
-export type ConfirmPaymentBuyerRequestBody = {releaseAddress?:string, releaseAddressMessageSignature?:string};
+export type ConfirmPaymentBuyerRequestBody = {
+  buyerOnlyEscrowReleaseTx?: string;
+  releaseAddress?: string;
+  releaseAddressMessageSignature?: string;
+  peachUserSignature?: string;
+  /** escrowVersion 4: the unsigned release (hex) */
+  escrowV4ReleaseTx?: string;
+  /** escrowVersion 4: the buyer's MuSig2 public nonce (hex) */
+  musigPublicNonce?: string;
+  /** escrowVersion 4: the buyer's MuSig2 partial signature (hex) */
+  musigPartialSignature?: string;
+  /** escrowVersion 4: the buyer's Peach ID signature binding the release
+   * address to this contract */
+  releaseAddressContractSignature?: string;
+};
 export type ConfirmPaymentBuyerResponseBody = APISuccess;
 export type ConfirmPaymentSellerRequestBody = {
-  releaseTransactionSignature: string;
+  /** not needed for escrowVersion 3 and 4 */
+  releaseTransactionSignature?: string;
   batchReleasePsbt?: string;
+  /** escrowVersion 4: the seller's MuSig2 partial signature (hex) */
+  musigPartialSignature?: string;
 };
 export type ConfirmPaymentSellerResponseBody = APISuccess & {
   txId?: string;

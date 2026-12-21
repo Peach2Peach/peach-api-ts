@@ -19,6 +19,7 @@ export const confirmPaymentSeller =
     contractId,
     releaseTransactionSignature,
     batchReleasePsbt,
+    musigPartialSignature,
     signal,
   }: Props) => {
     const response = await helpers.fetchWithAuth(
@@ -29,6 +30,7 @@ export const confirmPaymentSeller =
         body: JSON.stringify({
           releaseTransactionSignature,
           batchReleasePsbt,
+          musigPartialSignature,
         }),
         signal,
       },

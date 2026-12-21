@@ -1,6 +1,6 @@
+import { BUY_OFFER_VERSION } from "../../constants";
 import { PostOfferErrorResponseBody } from "../../@types/api/offerAPI";
 import {
-  BuyOffer69,
   ExperienceLevel,
   InstantTradeCriteria,
   OfferPaymentData,
@@ -20,6 +20,7 @@ export type CreateBuyOfferRequestBody = CreateOfferRequestBody & {
   amount: number;
   releaseAddresses?: string[];
   releaseAddressMessageSignatures?: string[];
+  peachUserSignatures?: string[];
   premium: number;
   minReputation?: number;
   instantTradeCriteria?: InstantTradeCriteria;
@@ -40,6 +41,7 @@ export const createBuyOffer =
     paymentData,
     releaseAddresses,
     releaseAddressMessageSignatures,
+    peachUserSignatures,
     premium,
     minReputation,
     instantTradeCriteria,
@@ -55,12 +57,16 @@ export const createBuyOffer =
         paymentData,
         releaseAddresses,
         releaseAddressMessageSignatures,
+        peachUserSignatures,
         premium,
         minReputation,
         instantTradeCriteria,
         multi,
-        experienceLevelCriteria
+        experienceLevelCriteria,
+        version: BUY_OFFER_VERSION,
       }),
     });
-    return parseResponse<BuyOffer69, PostOfferErrorResponseBody>(response);
+    return parseResponse<{ ids: number[] }, PostOfferErrorResponseBody>(
+      response,
+    );
   };

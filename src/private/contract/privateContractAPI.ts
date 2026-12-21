@@ -10,6 +10,11 @@ import { getChat } from "./getChat";
 import { getContract } from "./getContract";
 import { getContractSignedReleasePSBT } from "./getContractSignedReleasePSBT";
 import { getContractSummaries } from "./getContractSummaries";
+import { getBuyerOnlyEscrowRefundPsbt } from "./getBuyerOnlyEscrowRefundPsbt";
+import { postBuyerOnlyEscrowRefund } from "./postBuyerOnlyEscrowRefund";
+import { postEscrowV4DisputeRelease } from "./postEscrowV4DisputeRelease";
+import { postEscrowV4Refund } from "./postEscrowV4Refund";
+import { postEscrowV4SellerData } from "./postEscrowV4SellerData";
 import { postChat } from "./postChat";
 import { raiseDispute } from "./raiseDispute";
 import { rateUser } from "./rateUser";
@@ -31,6 +36,11 @@ export const privateContractAPI = (
   getContract: getContract(options, helpers),
   getContractSignedReleasePSBT: getContractSignedReleasePSBT(options, helpers),
   getContractSummaries: getContractSummaries(options, helpers),
+  getBuyerOnlyEscrowRefundPsbt: getBuyerOnlyEscrowRefundPsbt(options, helpers),
+  postBuyerOnlyEscrowRefund: postBuyerOnlyEscrowRefund(options, helpers),
+  postEscrowV4DisputeRelease: postEscrowV4DisputeRelease(options, helpers),
+  postEscrowV4Refund: postEscrowV4Refund(options, helpers),
+  postEscrowV4SellerData: postEscrowV4SellerData(options, helpers),
   postChat: postChat(options, helpers),
   raiseDispute: raiseDispute(options, helpers),
   rateUser: rateUser(options, helpers),

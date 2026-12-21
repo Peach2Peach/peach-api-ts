@@ -17,9 +17,8 @@ export type performInstantTradeWithBuyOfferByIdRequestBody = {
   symmetricKeyEncrypted: string;
   symmetricKeySignature: string;
   maxMiningFeeRate?: number;
-  /** mandatory since the single-sig escrow release - must be 2 */
+  /** must be 4 (BUY_OFFER_ESCROW_VERSION) */
   escrowVersion: number;
-  // returnAddress: string;
 };
 
 type Props = RequestProps &
@@ -40,7 +39,6 @@ export const performInstantTradeWithBuyOfferById =
     symmetricKeySignature,
     maxMiningFeeRate,
     escrowVersion,
-    // returnAddress,
   }: Props) => {
     const finalUrl = `${url}/v069/buyOffer/${buyOfferId}/performInstantTrade`;
 
@@ -57,7 +55,6 @@ export const performInstantTradeWithBuyOfferById =
         symmetricKeySignature,
         maxMiningFeeRate,
         escrowVersion,
-        // returnAddress,
       }),
     });
 

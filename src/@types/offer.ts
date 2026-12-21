@@ -32,6 +32,8 @@ export type TradeStatus =
   | "refundOrReviveRequired"
   | "refundTxSignatureRequired"
   | "releaseEscrow"
+  // escrow v4: the buyer won the dispute and has to claim the coins
+  | "claimEscrowRequired"
   | "searchingForPeer"
   | "tradeCanceled"
   | "tradeCompleted"
@@ -130,14 +132,32 @@ export type SellOffer = Offer & {
   fundingAmountDifferent: boolean;
   publicKey: string;
   /** 2 = single-sig taproot escrow owned by the seller alone.
+   * 5 = the same escrow for a non-VIP Sell Offer: moved to an escrow v4
+   * when a trade starts, refund only.
    * 0/1/undefined = legacy 2-of-2 P2WSH escrow shared with Peach. */
   escrowVersion?: number;
+  /** escrowVersion 5: sat/vB of the move, fixed at creation */
+  moveFeeRate?: number;
+  /** escrowVersion 5: the whole network fee of the move, funded on top of
+   * the amount */
+  moveFee?: number;
+  /** the exact sats to fund: amount + moveFee (amount for the others) */
+  fundingAmount?: number;
+  /** escrowVersion 5: the move to the contract's escrow v4, once sent */
+  moveTxId?: string;
 
   oldOfferId?: string;
   newOfferId?: string;
   prices?: Pricebook;
 
-  expiryDate?: number
+  expiryDate?: number;
+  /** owner only: signed instant trade declaration, null if not signed yet */
+  instantTradeSignature?: string | null;
+  /** owner only, revived offers: PGP signature over "<oldOfferId>-<id>" */
+  oldOfferIdSignature?: string | null;
+  /** owner only: when true, the seller must validate oldOfferIdSignature
+   * before using the escrow key of oldOfferId */
+  validateOldOfferIdSignature?: boolean;
 };
 
 export type BuyOffer = Offer & {
@@ -215,6 +235,11 @@ export type BuyOffer69 = {
   creationDate: Date;
   expiryDate?: number
   experienceLevelCriteria?: ExperienceLevel;
+  /** owner only: null until submitted. Absent on other users' offers */
+  publicKey?: string | null;
+  publicKeyOwnershipProof?: unknown;
+  /** owner only: the signed instant trade declaration, null until submitted */
+  instantTradeSignature?: string | null;
 };
 
 export type Offer69TradeRequestChatMessage = {
@@ -239,6 +264,10 @@ export type BuyOffer69TradeRequest = {
   currency: string;
   price: number;
   creationDate: Date;
+  /** the trade details, encrypted to both traders. Absent on instant trades */
+  encryptedTradeDetails?: string | null;
+  /** detached PGP signature by the seller over their plaintext */
+  encryptedTradeDetailsSellerSignature?: string | null;
 };
 
 export type SellOffer69TradeRequest = {
@@ -255,4 +284,44 @@ export type SellOffer69TradeRequest = {
   currency: string;
   price: number;
   creationDate: Date;
+  /** armored PGP message of the trade details, encrypted to the seller */
+  encryptedTradeDetails?: string;
+  /** armored detached PGP signature by the buyer over the plaintext */
+  encryptedTradeDetailsBuyerSignature?: string;
+};
+
+/** the seller's part of an escrow v4, sent from the phone once the contract
+ * exists (POST /v1/contract/:id/escrowV4/seller) */
+export type EscrowV4SellerData = {
+  /** the seller's MuSig2 key */
+  sellerPublicKey: string;
+  /** the seller's key for the seller leaf (refund) */
+  sellerLeafPublicKey: string;
+  escrowSecretEncrypted: string;
+  escrowSecretSignature: string;
+  /** 66 bytes hex */
+  musigPublicNonce: string;
+  /** the 97 byte secret nonce, sealed with a key only the phone has */
+  musigSecretNonceSealed: string;
+  returnAddress: string;
+  /** sat/vB, an integer: the release is pinned to it */
+  releaseFeeRate: number;
+  /** Peach ID signature over getEscrowV4SellerDataMessage, or over
+   * getEscrowV4SellerDataFromSellOfferMessage for a trade on a non-VIP Sell
+   * Offer */
+  sellerDataSignature: string;
+  /** trade on a non-VIP Sell Offer only: the signed move of the Sell Offer's
+   * escrow to this escrow v4, raw transaction hex */
+  moveTx?: string;
+};
+
+/** the buyer's half of the escrow v4 of a trade on a non-VIP Sell Offer
+ * (escrowVersion 5), sent with the trade request or the instant trade */
+export type SellOfferTradeEscrowV4BuyerData = {
+  /** 4 */
+  escrowVersion: number;
+  /** the buyer's key, see getSellOfferTradeBuyerWallet */
+  publicKey: string;
+  escrowSecretEncrypted: string;
+  escrowSecretSignature: string;
 };

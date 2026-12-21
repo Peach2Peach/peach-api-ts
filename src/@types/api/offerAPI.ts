@@ -57,6 +57,8 @@ export type CreateEscrowResponseBody = {
   /** undefined for escrowVersion 2 - Peach holds no key in that escrow */
   escrowPeachPublicKey?: Partial<Record<EscrowChain, string | undefined>>;
   funding: Partial<FundingStatus>;
+  /** the exact sats to fund: amount + moveFee for a non-VIP Sell Offer */
+  fundingAmount?: number;
 };
 export type CreateEscrowErrorResponseBody = APIError<
   "NOT_FOUND" | "BAD_REQUEST"
@@ -87,6 +89,8 @@ export type GetFundingStatusResponseBody = {
   returnAddress: string;
   funding: FundingStatus;
   userConfirmationRequired: boolean;
+  /** the exact sats to fund: amount + moveFee for a non-VIP Sell Offer */
+  fundingAmount?: number;
 };
 export type GetFundingStatusErrorResponseBody = APIError<
   "NOT_FOUND" | "BAD_REQUEST"
@@ -197,8 +201,11 @@ export type PostOfferRequestBody = {
 };
 export type PostSellOfferRequestBody = PostOfferRequestBody & {
   type: "ask";
-  /** mandatory since the single-sig escrow release - must be 2 */
+  /** mandatory since the single-sig escrow release - must be 2. The server
+   * answers with 5 for a non-VIP Sell Offer */
   escrowVersion: number;
+  /** SELL_OFFER_APP_VERSION: this app handles non-VIP Sell Offers */
+  version?: number;
   amount: number;
   premium?: number;
   fixedPrice?: number;

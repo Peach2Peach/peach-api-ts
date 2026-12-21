@@ -1,3 +1,4 @@
+import { SellOfferTradeEscrowV4BuyerData } from "../../@types/offer";
 import { Contract } from "../../@types/contract";
 import { APIError, Currency } from "../../@types/global";
 import { PaymentMethod } from "../../@types/payment";
@@ -22,6 +23,9 @@ export type performInstantTradeWithSellOfferByIdRequestBody = {
 };
 
 type Props = RequestProps &
+  /** a non-VIP Sell Offer (escrowVersion 5) only: the buyer's half of the
+   * contract's escrow v4 */
+  Partial<SellOfferTradeEscrowV4BuyerData> &
   performInstantTradeWithSellOfferByIdRequestParams &
   performInstantTradeWithSellOfferByIdRequestQuery &
   performInstantTradeWithSellOfferByIdRequestBody;
@@ -38,6 +42,10 @@ export const performInstantTradeWithSellOfferById =
     symmetricKeyEncrypted,
     symmetricKeySignature,
     maxMiningFeeRate,
+    escrowVersion,
+    publicKey,
+    escrowSecretEncrypted,
+    escrowSecretSignature,
     // releaseAddress,
     // releaseAddressMessageSignature,
   }: Props) => {
@@ -55,6 +63,10 @@ export const performInstantTradeWithSellOfferById =
         symmetricKeyEncrypted,
         symmetricKeySignature,
         maxMiningFeeRate,
+        escrowVersion,
+        publicKey,
+        escrowSecretEncrypted,
+        escrowSecretSignature,
         // releaseAddress,
         // releaseAddressMessageSignature,
       }),

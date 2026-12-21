@@ -11,6 +11,8 @@ export type AcceptBuyOfferTradeRequestByIdsRequestQuery = {};
 export type AcceptBuyOfferTradeRequestByIdsRequestBody = {
   paymentDataEncrypted: string;
   paymentDataSignature: string;
+  /** the buyer's countersignature of the trade details, unless instant trade */
+  encryptedTradeDetailsBuyerSignature?: string;
 };
 
 type Props = RequestProps &
@@ -25,6 +27,7 @@ export const acceptBuyOfferTradeRequestReceivedByIds =
     userId,
     paymentDataEncrypted,
     paymentDataSignature,
+    encryptedTradeDetailsBuyerSignature,
   }: Props) => {
     const finalUrl = `${url}/v069/buyOffer/${buyOfferId}/tradeRequestReceived/${userId}/accept`;
 
@@ -34,6 +37,7 @@ export const acceptBuyOfferTradeRequestReceivedByIds =
       body: JSON.stringify({
         paymentDataEncrypted,
         paymentDataSignature,
+        encryptedTradeDetailsBuyerSignature,
       }),
     });
 
