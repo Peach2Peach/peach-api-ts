@@ -192,7 +192,10 @@ export type SellOfferSummary = {
   amount: number;
   matches: string[];
   prices?: Pricebook;
+  /** live-derived from fixedPrice for fixed-price offers */
   premium: number;
+  fixedPrice?: number;
+  fixedPriceCurrency?: string;
   tradeStatus: TradeStatus;
   txId?: string;
   fundingTxId: string;
