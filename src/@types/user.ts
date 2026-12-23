@@ -1,4 +1,4 @@
-export type Medal = "fastTrader" | "superTrader" | "ambassador";
+export type Medal = "fastTrader" | "superTrader" | "ambassador" | "vipSeller";
 
 export type FeeRate =
   | "fastestFee"
